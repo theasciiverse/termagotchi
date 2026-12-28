@@ -667,6 +667,7 @@ impl App {
     }
 
     pub fn handle_key(&mut self, key: KeyEvent, now: u64) {
+        crate::log::debug!("key", "{:?} {:?} in {:?}", key.code, key.kind, self.mode);
         if key.kind == KeyEventKind::Release {
             self.holds.release(&key.code);
             return;
@@ -1548,14 +1549,19 @@ impl App {
     }
 
     fn queue_progress(&mut self, toasts: Vec<Toast>) {
+        for toast in &toasts {
+            crate::log::info!("journal", "{}: {}", toast.title, toast.detail);
+        }
         self.toasts.extend(toasts);
     }
 
     fn log(&mut self, text: impl Into<String>) {
+        let text = text.into();
+        crate::log::info!("game", "{text}");
         while self.messages.len() >= LOG_LIMIT {
             self.messages.pop_front();
         }
-        self.messages.push_back(text.into());
+        self.messages.push_back(text);
         self.message_age = 0.0;
     }
 
@@ -1610,12 +1616,24 @@ impl ShellGame for App {
     }
 
     fn poll_interval(&self) -> Duration {
+        if let Some(fps) = frame_cap() {
+            return Duration::from_millis(1000 / fps);
+        }
         if matches!(self.mode, Mode::MiniGame | Mode::Studio) {
             Duration::from_millis(16)
         } else {
             Duration::from_millis(50)
         }
     }
+}
+
+/// `TERMAGOTCHI_FPS`: frames a second (5 to 60), for slow links and recordings.
+fn frame_cap() -> Option<u64> {
+    static CAP: std::sync::OnceLock<Option<u64>> = std::sync::OnceLock::new();
+    *CAP.get_or_init(|| {
+        let fps: u64 = std::env::var("TERMAGOTCHI_FPS").ok()?.trim().parse().ok()?;
+        Some(fps.clamp(5, 60))
+    })
 }
 
 fn name_char(ch: char) -> bool {
