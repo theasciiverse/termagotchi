@@ -12,7 +12,7 @@ import sys
 src, out = sys.argv[1], sys.argv[2]
 step = int(sys.argv[3]) if len(sys.argv) > 3 else 12
 SGR = re.compile(r"\x1b\[([0-9;]*)m")
-LEAVE = "\x1b[?1049l"
+LEAVE = "\x1b[?1l\x1b>\x1b[H\x1b[2J"  # tmux clears the screen before it leaves
 state = {"38": None, "48": None}
 
 
