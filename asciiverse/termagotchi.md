@@ -8,7 +8,7 @@ From here on you're needed. Meals, baths, naps, a pat on the head for no reason 
 - **Catch the Stars**: eighteen seconds under a big moon with a basket. Fruit is good, stars are better, golden stars are best, and rocks are rocks
 - **The Pocket Journal**: twenty badges in three tiers, small wishes with no deadline, and an album of everyone you've raised
 - **A closet of 96 trinkets**, from the Bubble Crown to the Comet Monocle, and your friend really wears them, front and side
-- **Six shells** around the screen, with dinosaurs, planets or cupcakes on them
+- **Six shells** around the screen, with dinosaurs, planets or candy on them
 - **A sky that remembers**: when a long life ends, your friend rises as a new star, and star by star the twelve constellations fill in
 
 **Close the game when you go out.** While it's closed, your friend gets hungry at half speed, for eight hours at most, and neglect can't take it from you. Left open and forgotten, it gets into real trouble in under an hour. Birthdays keep coming either way: a whole life is two days long, so say hello before the weekend is over.

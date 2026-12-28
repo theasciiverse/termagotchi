@@ -8,6 +8,9 @@ sister of `termpire`, same author and engine: a fix here may be due there.
 - `upstream` is github.com/KakiGit/Termagotchi (branch `main`, tags `v*`,
   which we never push); ours is branch `asciiverse`, `origin`
   github.com/theasciiverse/termagotchi.
+- Git objects are SHA-256 here, as upstream's are: a SHA-1 clone or GitHub repo
+  can't exchange commits with it (made with `hash_algorithm=sha256` in GitHub's
+  API), and Actions need `actions/checkout@v7`.
 - Build: `cargo build --release --locked`; test: `cargo test --locked`
   (without `--release`: three tests need the debug console of a debug build).
 - Release: tag `v<version>+<date of upstream's last commit>-av.<n>`, push it.
