@@ -201,7 +201,7 @@ impl DeathCause {
 
     pub fn label(self) -> &'static str {
         match self {
-            Self::Neglect => "Neglect",
+            Self::Neglect => "Needed care",
             Self::OldAge => "Old age",
         }
     }
@@ -241,8 +241,8 @@ impl Event {
             Self::Recovered => format!("{name} is feeling well again."),
             Self::FellAsleep => format!("{name} fell asleep."),
             Self::WokeUp => format!("{name} woke up."),
-            Self::CareMistake => format!("Care mistake: {name} needed attention."),
-            Self::Died(DeathCause::Neglect) => format!("{name} passed away from neglect."),
+            Self::CareMistake => format!("Missed care: {name} was calling for you."),
+            Self::Died(DeathCause::Neglect) => format!("{name} needed more care, and has passed away."),
             Self::Died(DeathCause::OldAge) => format!("{name} passed away peacefully of old age."),
         }
     }

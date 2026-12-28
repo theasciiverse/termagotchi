@@ -974,7 +974,7 @@ fn draw_help_full(canvas: &mut Canvas) {
         "Spark · Dewdrop · Pebble",
         "Care shapes the adult form.",
         "Away needs slow down (8h).",
-        "Neglect can't kill away.",
+        "It can wait when you're out.",
     ];
     for (index, text) in life.iter().enumerate() {
         let y = area.y + 3 + index as i32;
@@ -1428,7 +1428,7 @@ fn draw_dead_full(canvas: &mut Canvas, app: &App, color: bool, graphics: &mut En
         box_width - 2,
         y + 3,
         &format!(
-            "Cause: {cause}    Care mistakes: {}    Generation: {}",
+            "Cause: {cause}    Missed care: {}    Generation: {}",
             game.care_mistakes, game.generation
         ),
         INK,
@@ -1493,7 +1493,7 @@ fn draw_dead_compact(canvas: &mut Canvas, app: &App, color: bool, graphics: &mut
     );
     let cause = game.death.map_or("Unknown", DeathCause::label);
     let details = format!(
-        "Cause: {cause}  Care mistakes: {}  Gen: {}",
+        "Cause: {cause}  Missed care: {}  Gen: {}",
         game.care_mistakes, game.generation
     );
     canvas.center_on(

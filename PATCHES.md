@@ -26,6 +26,11 @@ merge easily. Rules, pets, drawings and texts are upstream's.
 - **Frame cap** (`src/app.rs`): `TERMAGOTCHI_FPS=10` sends fewer frames, for
   slow connections and for recordings.
 
+- **Gentler words** (`src/game/mod.rs`, `src/game/journal.rs`, `src/ui/mod.rs`,
+  `README.md`): small children play this. "Neglect" is "Needed care" and
+  "care mistakes" are "missed care"; a pet that dies uncared for "needed more
+  care, and has passed away". The rules and the save file are the same.
+
 ## Packaging
 
 - Upstream's workflows are removed on this branch (its release workflow starts

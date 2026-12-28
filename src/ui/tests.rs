@@ -242,6 +242,22 @@ fn mini_game_screen_shows_pixel_field_hud_and_help() {
 }
 
 #[test]
+fn dead_screen_fits_a_pet_that_needed_more_care() {
+    for (w, h) in [(50, 13), (60, 20), (64, 24), (70, 24), (72, 24), (80, 24), (100, 30)] {
+        let (_dir, store) = temp_store();
+        let mut old = Game::new("Mochi", 12, 9);
+        old.alive = false;
+        old.death = Some(DeathCause::Neglect);
+        old.care_mistakes = 158;
+        let app = loaded_app(&store, &old, 100);
+        let text = screen_text(&render(&app, w, h));
+        assert!(text.contains("Cause: Needed care"), "{w}x{h}: {text}");
+        assert!(text.contains("Missed care: 158"), "{w}x{h}: {text}");
+        assert!(text.contains("Gen: 12") || text.contains("Generation: 12"), "{w}x{h}: {text}");
+    }
+}
+
+#[test]
 fn dead_screen_shows_a_life_summary_and_next_generation() {
     let (_dir, store) = temp_store();
     let mut old = Game::new("Mochi", 3, 9);
@@ -256,7 +272,7 @@ fn dead_screen_shows_a_life_summary_and_next_generation() {
 
     assert!(text.contains("Remembering Mochi"));
     assert!(text.contains("Cause: Old age"));
-    assert!(text.contains("Care mistakes: 4"));
+    assert!(text.contains("Missed care: 4"));
     assert!(text.contains("[N] Hatch generation 4"));
 }
 
@@ -356,7 +372,7 @@ fn compact_screens_all_render_at_the_minimum_size() {
     let dead_app = loaded_app(&store, &old, 100);
     let dead = screen_text(&render(&dead_app, 50, 13));
     assert!(dead.contains("Remembering Mochi"));
-    assert!(dead.contains("Care mistakes: 4"));
+    assert!(dead.contains("Missed care: 4"));
     assert!(dead.contains("[N] Hatch generation 4"));
 }
 

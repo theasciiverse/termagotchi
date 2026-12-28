@@ -34,7 +34,7 @@
 | 🎮 **Catch the Stars** | An 18-second pixel mini-game with a gliding basket, fruit, stars, rare Golden Stars, combo bonuses, 1–3 star ratings, and a proper result card. |
 | 📖 **A Pocket Journal** | Permanent progress across generations: 60 badge tiers, a Hearth Level, an 18-look Field Guide, a Keepsake Album, three gentle Little Wishes, and a 96-piece Trinket Closet your companion can wear. No streaks, timers, or FOMO. |
 | 🕰️ **Forgiving offline time** | Needs decay at half speed while you are away (capped at 8h); age keeps moving. Large gaps and laptop suspends get the same gentle policy with a “Welcome back” summary. |
-| 🐣 **Three adult forms** | Training and care mistakes decide whether your pet becomes a **Spark**, **Dewdrop**, or **Pebble** — each with its own palette and adult/elder art. |
+| 🐣 **Three adult forms** | Training and missed care decide whether your pet becomes a **Spark**, **Dewdrop**, or **Pebble** — each with its own palette and adult/elder art. |
 | 💾 **Crash-safe saves** | Versioned checksummed text saves, atomic writes, and backup recovery; older incompatible saves prompt for a fresh save. |
 | 🪶 **Tiny and fast** | Written in Rust 2024 with original pixel art, powered by [Termforge](https://github.com/KakiGit/termforge) and `crossterm` — just two direct crates. |
 
@@ -181,9 +181,9 @@ All blocked actions explain themselves in the hint line.
 - **Animation:** the pet strolls back and forth across the meadow, turning to a side profile with alternating stepping legs while walking, bouncing with little dust puffs, and turning front-facing for pauses, sleep, and care actions. Plus idle breathing, blinking, hopeful hops, a fairy companion, drifting clouds, swaying flowers, petals, birds by day, stars and fireflies by night, and action particles (crumbs, hearts, bubbles, sparkles, confetti).
 - **Needs:** satiety, happiness, energy, hygiene, health, bond, discipline, weight, and illness decay at different rates per stage. Sleep slows decay and restores energy; exhaustion puts the pet to sleep automatically.
 - **Illness:** poor hygiene or hunger builds illness; a sick pet loses health each second. Medicine can take more than one dose and costs a little happiness. Clean, well-fed, rested pets recover unless overweight.
-- **Care mistakes:** every 45 seconds with a critical need (very low satiety, happiness, hygiene, or untreated illness) adds a mistake.
-- **Adult forms:** **Spark** (discipline 55+), **Dewdrop** (two or fewer care mistakes), or **Pebble** (everything else), each with its own palette and adult/elder art.
-- **Death & legacy:** a pet can die from neglect or peacefully of old age at 48 hours. The moonlit death screen summarizes its life; `N` starts the next generation with a fresh egg.
+- **Missed care:** every 45 seconds with a critical need (very low satiety, happiness, hygiene, or untreated illness) counts once.
+- **Adult forms:** **Spark** (discipline 55+), **Dewdrop** (care missed twice at most), or **Pebble** (everything else), each with its own palette and adult/elder art.
+- **Death & legacy:** a pet can die when it goes without care for too long, or peacefully of old age at 48 hours. The moonlit death screen summarizes its life; `N` starts the next generation with a fresh egg.
 - **Mini-game:** *Catch the Stars* lasts 18 seconds. Glide the basket to catch fruit (+2), stars (+4), and rare Golden Stars (+8), while dodging rocks (−3). Clean catches build a combo: every 5 catches adds +1 bonus point (up to +2), and a rock resets it. The HUD shows the live 1–3 star rating, combo, personal best, time, and score, and the last six seconds gently speed up. Finishing shows a result card with stars, catches, best combo, new best, and any badges or wishes earned. Finishing pays happiness (with a small bonus per star), bond, discipline, weight loss, and energy/satiety costs; aborting gives a smaller reward.
 - **Time away:** needs decay at half speed for up to 8h, then pause; age always advances. Neglect cannot kill you while away, but old age still can. Large gaps like laptop suspend use the same policy and show a “Welcome back” summary.
 

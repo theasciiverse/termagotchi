@@ -260,7 +260,7 @@ pub const BADGES: &[BadgeDef] = &[
         name: "Perfect Childhood",
         icon: "❀",
         category: BadgeCategory::Growth,
-        description: "Reach Adult without a single care mistake.",
+        description: "Reach Adult without missing care even once.",
         flavor: "Steady care, grown into something lovely.",
         metric: Metric::PerfectAdults,
         targets: &[1, 3, 8],
