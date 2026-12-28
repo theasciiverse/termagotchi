@@ -4,6 +4,8 @@
 
 # Runs by hand, after a release.
 
+# Six machines, one title.
+
 name: asciiverse-smoke
 
 on:
