@@ -106,7 +106,7 @@ Trinkets include the Star Cap, Berry Bib, Winner’s Rosette, Bubble Crown, Mead
 
 ## ▶ Quick start
 
-**Requirements:** a recent stable Rust toolchain (edition 2024) and a terminal at least **50 × 13** cells. Truecolor is recommended; `NO_COLOR=1` gives a readable monochrome pixel ramp. Linux, macOS, and Windows terminals are supported by the crossterm layer. GPU acceleration uses headless EGL/GLES when available (Unix) for the entire game; otherwise the whole game runs on the CPU renderer.
+**Requirements:** a recent stable Rust toolchain (edition 2024) and a terminal at least **50 × 13** cells. Truecolor is recommended; `NO_COLOR=1` gives a readable monochrome pixel ramp. Linux, macOS, and Windows terminals are supported by the crossterm layer. The CPU draws everything unless you ask for the GPU (see below).
 
 ```sh
 # Run straight from source
@@ -128,9 +128,9 @@ termagotchi [--save <PATH>]
 ### Make it look sharper
 
 - **Zoom out / use a smaller terminal font** to give Termagotchi more cells — the layout and pixel scenes scale with the grid.
-- **HD 2×2 quadrant pixels are the default for the whole game.** Set `TERMFORGE_RESOLUTION=half` to switch the entire game to classic half-block cells (`1×2`) in one step.
-- **GPU acceleration is automatic for the whole game.** Set `TERMFORGE_GPU=0` to force the CPU renderer everywhere (useful for remote sessions or debugging).
-- `TERMFORGE_GRAPHICS=cell` disables Kitty graphics when you want plain cell output.
+- The game draws half blocks in 24-bit color, which work in any terminal and over ssh.
+- `TERMFORGE_RESOLUTION=hd` uses finer 2x2 blocks, `TERMFORGE_GRAPHICS=auto` pictures in Kitty, Ghostty and WezTerm, and `TERMFORGE_GPU=1` the GPU.
+- On a slow connection, `TERMAGOTCHI_FPS=10` sends fewer frames.
 - `TERMAGOTCHI_REDUCED_MOTION=1` calms ambient animations.
 - `TERMFORGE_DEBUG=1` starts with the `F3` diagnostics overlay visible.
 
@@ -197,8 +197,8 @@ The save path is chosen in this order:
 
 1. `--save <PATH>`
 2. `TERMAGOTCHI_SAVE`
-3. `$XDG_DATA_HOME/termagotchi/save.txt`
-4. `~/.local/share/termagotchi/save.txt`
+3. `$XDG_STATE_HOME/termagotchi/save.txt`
+4. `~/.local/state/termagotchi/save.txt` (Windows: `%LOCALAPPDATA%\termagotchi\save.txt`)
 5. `./termagotchi/save.txt` when no home directory is available
 
 This version uses a fresh save format. Saves from older versions are not migrated; the recovery screen asks you to start a new save.
@@ -215,7 +215,7 @@ Saves happen after every care action, mini-game, on quit, and every 30 seconds w
 
 ## 🧩 Custom models
 
-Community `.tmesh` character packs can sit in a `models/` folder beside the active save file (`~/.local/share/termagotchi/models/` by default). Their names then join the **Model** selector on the new-generation page. Selecting one shows a warning that a custom model may cause visual glitches or gameplay issues; model files are data only and are never executed.
+Community `.tmesh` character packs can sit in a `models/` folder beside the active save file (`~/.local/state/termagotchi/models/` by default). Their names then join the **Model** selector on the new-generation page. Selecting one shows a warning that a custom model may cause visual glitches or gameplay issues; model files are data only and are never executed.
 
 A model must be a complete lifecycle sheet using Termforge's `21 × 20`, 3× supersampled `.tmesh` grid:
 
