@@ -496,3 +496,22 @@ fn malformed_star_progress_is_rejected() {
     let broken = body.replace("j_star_active=-", "j_star_active=ophiuchus");
     assert!(decode(&reseal(broken)).is_err());
 }
+
+#[test]
+fn a_pet_in_the_old_folder_moves_in_once() {
+    let (dir, _) = temp_store();
+    let (old, state) = (dir.0.join("old"), dir.0.join("state"));
+    fs::create_dir_all(old.join("models")).expect("old folder");
+    for (name, text) in [("save.txt", "pet"), ("save.txt.ui", "frame=sky")] {
+        fs::write(old.join(name), text).expect("old file");
+    }
+
+    adopt_old_files(&old, &state);
+    assert_eq!(fs::read_to_string(state.join("save.txt")).unwrap(), "pet");
+    assert!(state.join("save.txt.ui").exists() && state.join("models").is_dir());
+    assert!(!old.join("save.txt").exists());
+
+    fs::write(old.join("save.txt"), "stranger").expect("second old file");
+    adopt_old_files(&old, &state);
+    assert_eq!(fs::read_to_string(state.join("save.txt")).unwrap(), "pet");
+}

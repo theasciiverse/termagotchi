@@ -55,8 +55,11 @@ impl Store {
         if let Some(path) = env::var_os("TERMAGOTCHI_SAVE").filter(|v| !v.is_empty()) {
             return Self::new(path);
         }
-        let data_home = data_home();
-        Self::new(data_home.join("termagotchi").join("save.txt"))
+        let state = state_dir();
+        if let Some(old) = old_data_dir() {
+            adopt_old_files(&old, &state);
+        }
+        Self::new(state.join("save.txt"))
     }
 
     pub fn path(&self) -> &Path {
@@ -112,16 +115,49 @@ impl Store {
     }
 }
 
-fn data_home() -> PathBuf {
-    env::var_os("XDG_DATA_HOME")
-        .filter(|v| !v.is_empty())
-        .map(PathBuf::from)
+/// `$XDG_STATE_HOME/termagotchi`, on Windows `%LOCALAPPDATA%\termagotchi`.
+pub fn state_dir() -> PathBuf {
+    env_path("XDG_STATE_HOME")
         .or_else(|| {
-            env::var_os("HOME")
-                .filter(|v| !v.is_empty())
-                .map(|home| PathBuf::from(home).join(".local").join("share"))
+            if cfg!(windows) {
+                env_path("LOCALAPPDATA")
+            } else {
+                None
+            }
         })
+        .or_else(|| env_path("HOME").map(|home| home.join(".local").join("state")))
         .unwrap_or_else(|| PathBuf::from("."))
+        .join("termagotchi")
+}
+
+fn env_path(name: &str) -> Option<PathBuf> {
+    env::var_os(name)
+        .filter(|value| !value.is_empty())
+        .map(PathBuf::from)
+}
+
+/// Upstream's own place is the data folder.
+fn old_data_dir() -> Option<PathBuf> {
+    env_path("XDG_DATA_HOME")
+        .or_else(|| env_path("HOME").map(|home| home.join(".local").join("share")))
+        .map(|base| base.join("termagotchi"))
+}
+
+/// A pet raised in upstream's folder moves in once, with its backup, its shell
+/// style and the custom models. The save goes last: while it is still in the
+/// old place, the move has not finished and is tried again.
+fn adopt_old_files(old: &Path, state: &Path) {
+    let found = old.join("save.txt").is_file() || old.join("save.txt.bak").is_file();
+    if !found || old == state || state.join("save.txt").exists() {
+        return;
+    }
+    let _ = fs::create_dir_all(state);
+    for name in ["models", "save.txt.ui", "save.txt.bak", "save.txt"] {
+        let (from, to) = (old.join(name), state.join(name));
+        if from.exists() && !to.exists() && fs::rename(&from, &to).is_err() {
+            let _ = fs::copy(&from, &to);
+        }
+    }
 }
 
 pub fn default_path() -> PathBuf {
